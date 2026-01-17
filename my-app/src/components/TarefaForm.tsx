@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useSetRecoilState } from "recoil";
 import { tarefasAtom } from "../atoms/tarefasAtom";
+import { Form, Input, Button } from "./styles";
 
 export function TarefaForm () {
 
@@ -26,16 +27,21 @@ export function TarefaForm () {
 }
 
 return (
-    <form onSubmit={handleSubmit}>
-        <input 
+    <Form onSubmit={handleSubmit}>
+
+        <Input
         value={text}
         onChange={e =>  setText(e.target.value)}
         placeholder="Nova Tarefa"
         
         />
-        <button>Adicionar</button>
 
-    </form>
+          <Button type="submit">Adicionar</Button>
+      
+        
+
+    </Form>
+
+   
 );
-
 }

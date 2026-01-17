@@ -1,7 +1,7 @@
 import { useRecoilValue, useSetRecoilState } from 'recoil';
 import { tarefasFiltradasSelector } from '../seletores/tarefasFiltrasSeletor';
 import { tarefasAtom } from '../atoms/tarefasAtom';
-
+import {List, ListItem, Icones} from './styles';
 
 export function TarefaList () {
     const tarefas = useRecoilValue (tarefasFiltradasSelector);
@@ -24,10 +24,10 @@ export function TarefaList () {
 
     return (
 
-        <ul>
+        <List>
 
             {tarefas.map (tarefa => (
-                <li key = {tarefa.id}>
+                <ListItem key = {tarefa.id}>
                     <span
                     style={{textDecoration: tarefa.concluida ? "line-through" : "none",}}
                     >
@@ -35,13 +35,18 @@ export function TarefaList () {
                     
                     </span>
 
-                <button onClick={() => toggleConcluida(tarefa.id)}>✔</button>
-                <button onClick={() => removerTarefa(tarefa.id)}>🗑️</button>
-                </li>
+                 <Icones>
+                   <button onClick={() => toggleConcluida(tarefa.id)}>✔</button>
+                   <button onClick={() => removerTarefa(tarefa.id)}>🗑️</button>
+                 </Icones>
+                
+                
+                
+                </ListItem>
             ))}
 
 
 
-        </ul>
+        </List>
     )
 }

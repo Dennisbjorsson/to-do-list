@@ -1,5 +1,7 @@
 import { useSetRecoilState } from "recoil";
 import { filtroAtom } from "../atoms/filtroAtom";
+import { FiltroContainer, FiltroButton } from "./styles";
+ 
 
 
 export function FiltroTarefa () {
@@ -9,15 +11,13 @@ export function FiltroTarefa () {
 
     return (
 
-        <div>
+        <FiltroContainer>
 
-            <button onClick={()=> setFiltro("todas")}>Todas</button>
-            <button onClick={()=> setFiltro("concluidas")}>Concluidas</button>
-            <button onClick={()=> setFiltro("pendentes")}>Pendentes</button>
-
-
+            <FiltroButton onClick={()=> setFiltro("todas")}>Todas</FiltroButton>
+            <FiltroButton onClick={()=> setFiltro("concluidas")}>Concluidas</FiltroButton>
+            <FiltroButton onClick={()=> setFiltro("pendentes")}>Pendentes</FiltroButton>
 
 
-        </div>
+        </FiltroContainer>
     );
 }

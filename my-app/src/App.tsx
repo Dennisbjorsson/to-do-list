@@ -1,6 +1,7 @@
 import { TarefaForm } from './components/TarefaForm';
 import { TarefaList } from './components/TarefaList';
 import { FiltroTarefa } from './components/FiltroTarefa';
+import { Container, Title } from './components/styles';
 
 
 export default function App() {
@@ -8,14 +9,14 @@ export default function App() {
   
   return (
 
-    <>
+    <Container>
 
-      <h1>To-do List</h1>
+      <Title>To-do List</Title>
       <TarefaForm />
       <FiltroTarefa />
       <TarefaList />
     
-    </>
+    </Container>
 
   )
 

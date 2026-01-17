@@ -7,7 +7,7 @@ import { atom }from "recoil";
     concluida: boolean;
 }
 
- export const tarefasdAtom = atom <Tarefa[]> ({
+ export const tarefasAtom = atom <Tarefa[]> ({
     key: 'tarefasAtom',
     default: [],
 });
